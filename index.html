@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Тренажер: Учитель и Экзаменатор</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #121212; color: #e0e0e0; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        header { background: #1e1e1e; padding: 12px 20px; border-bottom: 1px solid #333; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .badge { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .role-teacher { background: #1d4ed8; color: white; }
+        .role-examiner { background: #d97706; color: white; }
+        .new-btn { background: #374151; color: #f3f4f6; border: 1px solid #4b5563; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+        #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; max-width: 850px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+        .msg { padding: 12px 16px; border-radius: 12px; max-width: 88%; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
+        .user { background: #2563eb; color: white; align-self: flex-end; }
+        .bot { background: #1e1e1e; border: 1px solid #333; align-self: flex-start; font-size: 15px; }
+        form { display: flex; gap: 10px; padding: 15px; background: #1e1e1e; border-top: 1px solid #333; max-width: 850px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+        input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #121212; color: white; font-size: 16px; outline: none; }
+        button[type="submit"] { padding: 12px 20px; border-radius: 8px; border: none; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+        button:disabled { background: #555; cursor: wait; }
+    </style>
+</head>
+<body>
+    <header>
+        <div><span id="roleBadge" class="badge role-teacher">👨‍🏫 Учитель</span></div>
+        <button class="new-btn" id="newChat">+ Новая тема</button>
+    </header>
+    <div id="chat"><div class="msg bot">Привет! Я твой Учитель. Назови тему — разберем её, а когда скажешь «Я всё понял», я передам тебя Экзаменатору!</div></div>
+    <form id="form">
+        <input id="input" placeholder="Напиши тему или ответ..." autocomplete="off" required />
+        <button id="btn" type="submit">Отправить</button>
+    </form>
+    <script>
+        const chat = document.getElementById('chat'), form = document.getElementById('form'), input = document.getElementById('input'), btn = document.getElementById('btn'), badge = document.getElementById('roleBadge');
+
+        function updateBadge(role) {
+            if (role === 'examiner') {
+                badge.className = 'badge role-examiner';
+                badge.textContent = '🧐 Экзаменатор';
+            } else {
+                badge.className = 'badge role-teacher';
+                badge.textContent = '👨‍🏫 Учитель';
+            }
+        }
+
+        function addMsg(text, cls) {
+            const div = document.createElement('div');
+            div.className = 'msg ' + cls;
+            div.textContent = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            return div;
+        }
+
+        document.getElementById('newChat').onclick = async () => {
+            const res = await fetch('/api/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reset: true })
+            });
+            const data = await res.json();
+            updateBadge(data.role);
+            chat.innerHTML = '';
+            addMsg(data.reply, 'bot');
+        };
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            addMsg(text, 'user');
+            input.value = '';
+            btn.disabled = true;
+            const botDiv = addMsg('Думаю...', 'bot');
+            try {
+                const res = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: text })
+                });
+                const data = await res.json();
+                if (data.role) updateBadge(data.role);
+                botDiv.textContent = data.reply || data.error || 'Пустой ответ';
+            } catch (err) {
+                botDiv.textContent = 'Ошибка соединения: ' + err.message;
+            }
+            btn.disabled = false;
+            input.focus();
+        };
+    </script>
+</body>
+</html>

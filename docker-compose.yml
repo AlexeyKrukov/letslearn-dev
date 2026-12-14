@@ -1,0 +1,10 @@
+services:
+  pi-mentor:
+    build: .
+    container_name: pi-mentor
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8086"
+    volumes:
+      - /root/.pi:/root/.pi:ro
+    mem_limit: 512m
