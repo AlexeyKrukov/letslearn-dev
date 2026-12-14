@@ -16,8 +16,10 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
+            set -e
             cd /opt/pi-web
             git fetch origin main
             git reset --hard origin/main
-            docker compose up -d --build --force-recreate
-            docker image prune -f
+            /usr/bin/docker compose build --no-cache
+            /usr/bin/docker compose up -d --force-recreate
+            /usr/bin/docker image prune -f
