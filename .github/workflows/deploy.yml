@@ -21,5 +21,6 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             /usr/bin/docker compose build --no-cache
-            /usr/bin/docker compose up -d --force-recreate
+            /usr/bin/docker compose down --remove-orphans
+            /usr/bin/docker compose up -d
             /usr/bin/docker image prune -f
