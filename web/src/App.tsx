@@ -4,6 +4,7 @@ import { ChatInput } from './components/ChatInput';
 import { Header } from './components/Header';
 import { MessageList } from './components/MessageList';
 import { createId } from './utils';
+import { useTheme } from './hooks/useTheme';
 import type { Message, Role } from './types/chat';
 import './App.css';
 
@@ -17,6 +18,7 @@ export function App() {
   const [role, setRole] = useState<Role>('teacher');
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [isLoading, setIsLoading] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const handleReset = async () => {
     if (isLoading) return;
@@ -84,7 +86,13 @@ export function App() {
 
   return (
     <div className="app-layout">
-      <Header role={role} isLoading={isLoading} onReset={handleReset} />
+      <Header
+        role={role}
+        theme={theme}
+        isLoading={isLoading}
+        onReset={handleReset}
+        onToggleTheme={toggleTheme}
+      />
       <MessageList messages={messages} isLoading={isLoading} />
       <ChatInput isLoading={isLoading} onSend={handleSend} />
     </div>

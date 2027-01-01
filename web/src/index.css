@@ -1,13 +1,27 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --text: #4b5563;
+  --text-h: #111827;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --border: #d1d5db;
+  --input-border: #9ca3af;
+  --code-bg: #eef2f7;
+  --accent: #2563eb;
+  --accent-bg: rgba(37, 99, 235, 0.12);
+  --accent-border: rgba(37, 99, 235, 0.5);
+  --social-bg: rgba(238, 242, 247, 0.5);
+  --button-bg: #e5e7eb;
+  --button-text: #1f2937;
+  --button-border: #d1d5db;
+  --on-accent: #ffffff;
+  --teacher-bg: #1d4ed8;
+  --examiner-bg: #b45309;
+  --error: #dc2626;
+  --error-text: #b91c1c;
+  --error-bg: #fef2f2;
+  --disabled-bg: #d1d5db;
+  --disabled-text: #4b5563;
+  --toggle-track: #9ca3af;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -17,7 +31,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -30,24 +44,36 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+:root[data-theme='dark'] {
+  --text: #9ca3af;
+  --text-h: #e0e0e0;
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --border: #333333;
+  --input-border: #444444;
+  --code-bg: #1f2028;
+  --accent: #2563eb;
+  --accent-bg: rgba(37, 99, 235, 0.2);
+  --accent-border: rgba(96, 165, 250, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --button-bg: #374151;
+  --button-text: #f3f4f6;
+  --button-border: #4b5563;
+  --teacher-bg: #1d4ed8;
+  --examiner-bg: #d97706;
+  --error-text: #fca5a5;
+  --error-bg: rgba(220, 38, 38, 0.08);
+  --disabled-bg: #555555;
+  --disabled-text: #e5e7eb;
+  --toggle-track: #6b7280;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] #social .button-icon {
+  filter: invert(1) brightness(2);
 }
 
 #root {

@@ -4,9 +4,10 @@
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background: #121212;
-  color: #e0e0e0;
+  background: var(--bg);
+  color: var(--text-h);
   margin: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app-layout {
@@ -16,13 +17,22 @@ body {
 }
 
 .header {
-  background: #1e1e1e;
+  background: var(--surface);
   padding: 12px 20px;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--border);
   font-weight: 600;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .badge {
@@ -34,23 +44,65 @@ body {
 }
 
 .role-teacher {
-  background: #1d4ed8;
-  color: white;
+  background: var(--teacher-bg);
+  color: var(--on-accent);
 }
 
 .role-examiner {
-  background: #d97706;
-  color: white;
+  background: var(--examiner-bg);
+  color: var(--on-accent);
 }
 
-.new-btn {
-  background: #374151;
-  color: #f3f4f6;
-  border: 1px solid #4b5563;
+.new-btn,
+.theme-toggle {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--button-border);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-track {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--toggle-track);
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--on-accent);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked='true'] .theme-toggle-track {
+  background: var(--accent);
+}
+
+.theme-toggle[aria-checked='true'] .theme-toggle-thumb {
+  transform: translateX(14px);
+}
+
+.new-btn:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .new-btn:disabled {
@@ -80,25 +132,26 @@ body {
 }
 
 .msg.user {
-  background: #2563eb;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   align-self: flex-end;
 }
 
 .msg.bot {
-  background: #1e1e1e;
-  border: 1px solid #333;
+  background: var(--surface);
+  border: 1px solid var(--border);
   align-self: flex-start;
   font-size: 15px;
 }
 
 .msg.msg-error {
-  border-color: #dc2626;
-  color: #fca5a5;
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error-text);
 }
 
 .msg.thinking {
-  color: #9ca3af;
+  color: var(--text);
   font-style: italic;
 }
 
@@ -106,8 +159,8 @@ body {
   display: flex;
   gap: 10px;
   padding: 15px;
-  background: #1e1e1e;
-  border-top: 1px solid #333;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
   max-width: 850px;
   width: 100%;
   margin: 0 auto;
@@ -117,28 +170,62 @@ body {
   flex: 1;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #444;
-  background: #121212;
-  color: white;
+  border: 1px solid var(--input-border);
+  background: var(--bg);
+  color: var(--text-h);
   font-size: 16px;
   outline: none;
 }
 
+.chat-form input::placeholder {
+  color: var(--text);
+}
+
 .chat-form input:focus {
-  border-color: #2563eb;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
 }
 
 .chat-form button {
   padding: 12px 20px;
   border-radius: 8px;
   border: none;
-  background: #2563eb;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   cursor: pointer;
 }
 
+.chat-form button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .chat-form button:disabled {
-  background: #555;
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
   cursor: wait;
+}
+
+@media (max-width: 540px) {
+  .header {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+
+  .chat {
+    padding: 12px;
+  }
+
+  .chat-form {
+    padding: 12px;
+  }
 }
