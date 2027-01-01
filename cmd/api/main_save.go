@@ -46,7 +46,7 @@ func runPi(role, prompt string, cont bool) (string, error) {
 	return strings.TrimSpace(string(out)), err
 }
 
-func main() {
+func mainSave() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "index.html")
 	})
