@@ -1,17 +1,13 @@
-package http
+package transport
 
 import (
 	"net/http"
-	"path/filepath"
 )
 
-func NewRouter(staticDir string) http.Handler {
+func NewRouter(h *Handler) http.Handler {
 	mux := http.NewServeMux()
 
-	indexPath := filepath.Join(staticDir, "index.html")
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, indexPath)
-	})
+	mux.HandleFunc("GET /{$}", h.Index)
 
 	return mux
 }

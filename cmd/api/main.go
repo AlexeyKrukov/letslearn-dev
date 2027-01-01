@@ -8,14 +8,16 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
-	router "test/Projects/letslearn-dev/internal/transport"
+	transport "test/Projects/letslearn-dev/internal/transport"
 	"time"
 )
 
 func main() {
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
-	router := router.NewRouter("./web")
+	handler := transport.NewHandler()
+
+	router := transport.NewRouter(handler)
 
 	srv := &http.Server{
 		Addr:         ":8080",
