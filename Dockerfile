@@ -2,7 +2,6 @@ FROM golang:1.25-alpine AS builder
 WORKDIR /src
 
 COPY go.mod ./
-RUN go mod download
 
 COPY cmd ./cmd
 COPY internal ./internal

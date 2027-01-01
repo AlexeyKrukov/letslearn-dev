@@ -3,10 +3,10 @@ package transport
 import (
 	"context"
 	"encoding/json"
+	"letslearn/internal/service"
+	"letslearn/internal/transport/dto"
 	"net/http"
 	"path/filepath"
-	"test/Projects/letslearn-dev/internal/service"
-	"test/Projects/letslearn-dev/internal/transport/dto"
 )
 
 type TutorService interface {

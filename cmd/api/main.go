@@ -3,14 +3,14 @@ package main
 import (
 	"context"
 	"errors"
+	"letslearn/internal/client"
+	"letslearn/internal/service"
+	transport "letslearn/internal/transport"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
-	"test/Projects/letslearn-dev/internal/client"
-	"test/Projects/letslearn-dev/internal/service"
-	transport "test/Projects/letslearn-dev/internal/transport"
 	"time"
 )
 
