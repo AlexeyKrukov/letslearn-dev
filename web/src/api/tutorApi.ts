@@ -1,4 +1,4 @@
-import { AskRequest, AskResponse } from '../types/chat';
+import type { AskRequest, AskResponse } from '../types/chat';
 
 export async function askTutor(payload: AskRequest): Promise<AskResponse> {
   const res = await fetch('/api/ask', {

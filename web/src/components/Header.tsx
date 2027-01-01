@@ -1,4 +1,4 @@
-import { Role } from '../types/chat';
+import type { Role } from '../types/chat';
 
 interface HeaderProps {
   role: Role;

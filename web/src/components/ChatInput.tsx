@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 
 interface ChatInputProps {
   isLoading: boolean;
@@ -15,7 +15,7 @@ export function ChatInput({ isLoading, onSend }: ChatInputProps) {
     }
   }, [isLoading]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: SubmitEvent) => {
     e.preventDefault();
     const trimmed = text.trim();
     if (!trimmed || isLoading) return;

@@ -3,7 +3,7 @@ import { askTutor } from './api/tutorApi';
 import { ChatInput } from './components/ChatInput';
 import { Header } from './components/Header';
 import { MessageList } from './components/MessageList';
-import { Message, Role } from './types/chat';
+import type { Message, Role } from './types/chat';
 import './App.css';
 
 const INITIAL_MESSAGE: Message = {

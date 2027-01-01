@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Message } from '../types/chat';
+import type { Message } from '../types/chat';
 
 interface MessageListProps {
   messages: Message[];
