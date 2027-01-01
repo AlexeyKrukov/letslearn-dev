@@ -8,6 +8,8 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"test/Projects/letslearn-dev/internal/client"
+	"test/Projects/letslearn-dev/internal/service"
 	transport "test/Projects/letslearn-dev/internal/transport"
 	"time"
 )
@@ -15,7 +17,10 @@ import (
 func main() {
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
-	handler := transport.NewHandler()
+	piClient := client.NewPiClient("roles", "/root")
+	tutorSvc := service.NewTutorService(piClient)
+
+	handler := transport.NewHandler(tutorSvc)
 
 	router := transport.NewRouter(handler)
 
