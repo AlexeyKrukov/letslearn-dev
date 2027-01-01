@@ -180,9 +180,9 @@ Frontend использует относительный `/api/ask`, но produc
 
 1. `dorny/paths-filter` разделяет изменения backend (`cmd`, `internal`, `roles`, Go/Docker-файлы), frontend (`web`) и Compose.
 2. При наличии relevant-изменений `appleboy/ssh-action` подключается к VPS с секретами `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`.
-3. На сервере выполняется переход в `/opt/pi-web`, `git fetch origin main`, `git reset --hard origin/main`, выборочный `docker compose up -d --build` и `docker image prune -f`.
+3. На сервере выполняется переход в `/opt/pi-web`, `git fetch origin main`, `git reset --hard origin/main`, выборочный `docker-compose up -d --build` и `docker image prune -f`.
 
-Текущая несогласованность: при backend-only изменениях workflow вызывает сервис `pi-mentor`, а в `docker-compose.yml` он называется `pi-backend`. Такая ветка развёртывания завершится ошибкой, пока имена не будут синхронизированы. При изменении Compose проверяйте также эту команду в workflow.
+Workflow напрямую использует standalone `docker-compose`. Backend-only сборка вызывает сервис `pi-backend`, frontend-сборка — `pi-frontend`; при изменении имён в Compose их нужно синхронно менять в workflow.
 
 ## Безопасность и ограничения
 
