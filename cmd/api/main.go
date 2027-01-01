@@ -25,7 +25,7 @@ func main() {
 	router := transport.NewRouter(handler)
 
 	srv := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":8086",
 		Handler:      router,
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
