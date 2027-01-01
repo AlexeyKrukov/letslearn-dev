@@ -3,6 +3,7 @@ import { askTutor } from './api/tutorApi';
 import { ChatInput } from './components/ChatInput';
 import { Header } from './components/Header';
 import { MessageList } from './components/MessageList';
+import { createId } from './utils';
 import type { Message, Role } from './types/chat';
 import './App.css';
 
@@ -25,7 +26,7 @@ export function App() {
       setRole(data.role || 'teacher');
       setMessages([
         {
-          id: crypto.randomUUID(),
+          id: createId(),
           sender: 'bot',
           text: data.reply || 'Новая сессия начата.',
         },
@@ -34,7 +35,7 @@ export function App() {
       const msg = err instanceof Error ? err.message : 'Неизвестная ошибка';
       setMessages((prev) => [
         ...prev,
-        { id: crypto.randomUUID(), sender: 'bot', text: `Ошибка сброса: ${msg}`, isError: true },
+        { id: createId(), sender: 'bot', text: `Ошибка сброса: ${msg}`, isError: true },
       ]);
     } finally {
       setIsLoading(false);
@@ -43,7 +44,7 @@ export function App() {
 
   const handleSend = async (text: string) => {
     const userMsg: Message = {
-      id: crypto.randomUUID(),
+      id: createId(),
       sender: 'user',
       text,
     };
@@ -59,7 +60,7 @@ export function App() {
       setMessages((prev) => [
         ...prev,
         {
-          id: crypto.randomUUID(),
+          id: createId(),
           sender: 'bot',
           text: data.reply || data.error || 'Пустой ответ',
           isError: Boolean(data.error),
@@ -70,7 +71,7 @@ export function App() {
       setMessages((prev) => [
         ...prev,
         {
-          id: crypto.randomUUID(),
+          id: createId(),
           sender: 'bot',
           text: `Ошибка соединения: ${msg}`,
           isError: true,
