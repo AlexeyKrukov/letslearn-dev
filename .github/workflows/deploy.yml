@@ -6,7 +6,36 @@ on:
       - main
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+      compose: ${{ steps.filter.outputs.compose }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'cmd/**'
+              - 'internal/**'
+              - 'roles/**'
+              - 'go.mod'
+              - 'go.sum'
+              - 'Dockerfile'
+            frontend:
+              - 'web/**'
+            compose:
+              - 'docker-compose.yml'
+
   deploy:
+    needs: changes
+    if: >
+      needs.changes.outputs.backend == 'true' ||
+      needs.changes.outputs.frontend == 'true' ||
+      needs.changes.outputs.compose == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Deploy via SSH
@@ -15,12 +44,27 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          envs: CHANGED_BACKEND,CHANGED_FRONTEND,CHANGED_COMPOSE
           script: |
             set -e
             cd /opt/pi-web
             git fetch origin main
             git reset --hard origin/main
-            docker-compose build --no-cache
-            docker-compose down --remove-orphans
-            docker-compose up -d
+
+            if [ "$CHANGED_COMPOSE" = "true" ]; then
+              docker compose up -d --build --remove-orphans
+            else
+              if [ "$CHANGED_BACKEND" = "true" ]; then
+                docker compose up -d --build pi-mentor
+              fi
+
+              if [ "$CHANGED_FRONTEND" = "true" ]; then
+                docker compose up -d --build pi-frontend
+              fi
+            fi
+
             /usr/bin/docker image prune -f
+        env:
+          CHANGED_BACKEND: ${{ needs.changes.outputs.backend }}
+          CHANGED_FRONTEND: ${{ needs.changes.outputs.frontend }}
+          CHANGED_COMPOSE: ${{ needs.changes.outputs.compose }}
