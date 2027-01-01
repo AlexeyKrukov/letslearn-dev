@@ -1,14 +1,15 @@
 FROM golang:1.25-alpine AS builder
 WORKDIR /src
 
-COPY go.mod ./
+COPY go.mod go.sum ./
+RUN go mod download
 
 COPY cmd ./cmd
 COPY internal ./internal
+COPY migrations ./migrations
 
 RUN CGO_ENABLED=0 GOOS=linux go build -o pi-web-server ./cmd/api
 
-# Этап 2: Финальный образ с Node.js 22 Slim и Pi
 FROM node:22-slim
 WORKDIR /app
 

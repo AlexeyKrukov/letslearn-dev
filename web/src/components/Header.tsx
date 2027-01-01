@@ -7,9 +7,10 @@ interface HeaderProps {
   isLoading: boolean;
   onReset: () => void;
   onToggleTheme: () => void;
+  onLogout: () => void;
 }
 
-export function Header({ role, theme, isLoading, onReset, onToggleTheme }: HeaderProps) {
+export function Header({ role, theme, isLoading, onReset, onToggleTheme, onLogout }: HeaderProps) {
   const isExaminer = role === 'examiner';
   const isDark = theme === 'dark';
 
@@ -34,13 +35,11 @@ export function Header({ role, theme, isLoading, onReset, onToggleTheme }: Heade
           </span>
           <span className="theme-toggle-label">{isDark ? 'Тёмная' : 'Светлая'}</span>
         </button>
-        <button
-          type="button"
-          className="new-btn"
-          onClick={onReset}
-          disabled={isLoading}
-        >
+        <button type="button" className="new-btn" onClick={onReset} disabled={isLoading}>
           + Новая тема
+        </button>
+        <button type="button" className="new-btn" onClick={onLogout} disabled={isLoading}>
+          Выйти
         </button>
       </div>
     </header>

@@ -25,6 +25,7 @@ jobs:
               - 'go.mod'
               - 'go.sum'
               - 'Dockerfile'
+              - 'migrations/**'
             frontend:
               - 'web/**'
             compose:
@@ -51,6 +52,14 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
+            cat <<EOF > .env
+            DB_NAME=${DB_NAME}
+            DB_USER=${DB_USER}
+            DB_PASSWORD=${DB_PASSWORD}
+            DB_PORT=${DB_PORT}
+            COOKIE_SECURE=${COOKIE_SECURE}
+            EOF
+
             if [ "$CHANGED_COMPOSE" = "true" ]; then
               docker compose up -d --build --remove-orphans
             else
@@ -68,3 +77,8 @@ jobs:
           CHANGED_BACKEND: ${{ needs.changes.outputs.backend }}
           CHANGED_FRONTEND: ${{ needs.changes.outputs.frontend }}
           CHANGED_COMPOSE: ${{ needs.changes.outputs.compose }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          COOKIE_SECURE: ${{ secrets.COOKIE_SECURE }}
