@@ -56,7 +56,7 @@ func (s *TutorService) Ask(ctx context.Context, prompt string, reset bool) (AskR
 		s.sessionID = ""
 		s.lessonTranscript.Reset()
 		return AskResult{
-			Reply: "Новая сессия. Я твой Учитель, какую тему разберем?",
+			Reply: "Новая сессия. Я твой Учитель, какую тему разберем??",
 			Role:  s.currentRole,
 		}, nil
 	}
