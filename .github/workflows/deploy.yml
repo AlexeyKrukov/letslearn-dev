@@ -52,14 +52,14 @@ jobs:
             git reset --hard origin/main
 
             if [ "$CHANGED_COMPOSE" = "true" ]; then
-              docker-compose up -d --build --remove-orphans
+              docker compose up -d --build --remove-orphans
             else
               if [ "$CHANGED_BACKEND" = "true" ]; then
-                docker-compose up -d --build pi-backend
+                docker compose up -d --build pi-backend
               fi
 
               if [ "$CHANGED_FRONTEND" = "true" ]; then
-                docker-compose up -d --build pi-frontend
+                docker compose up -d --build pi-frontend
               fi
             fi
 
