@@ -19,13 +19,9 @@ func NewPiClient(rolesDir, homeDir string) *PiClient {
 	}
 }
 
-func (c *PiClient) Run(ctx context.Context, role, prompt string, cont bool) (string, error) {
+func (c *PiClient) Run(ctx context.Context, role, prompt, sessionID string) (string, error) {
 	roleFile := c.rolesDir + "/" + role + ".md"
-	args := []string{"-p", "--no-tools", "--system-prompt", roleFile}
-	if cont {
-		args = append(args, "-c")
-	}
-	args = append(args, prompt)
+	args := []string{"-p", "--no-tools", "--system-prompt", roleFile, "--session-id", sessionID, prompt}
 
 	cmd := exec.CommandContext(ctx, "pi", args...)
 	cmd.Env = append(os.Environ(), "HOME="+c.homeDir)
